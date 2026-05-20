@@ -1,133 +1,71 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Inappropriate Acid Suppressor Agent Use: Meta-Analysis"
+description: "R pipeline for meta-analysis of inappropriate acid suppressor prescribing, with subgroup analyses, meta-regression, and publication bias assessment."
 ---
 
-## Setting up
+This project provides a fully reproducible statistical analysis pipeline for investigating the global prevalence of inappropriate acid suppressing agent (ASA) use — including proton pump inhibitors (PPIs) and H2-receptor antagonists. Using the `targets` framework in R, the pipeline orchestrates data cleaning, pooled meta-analysis, subgroup analyses, meta-regression, and publication bias assessment, culminating in an automated Quarto report.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Understand the research context, study design, and key variables behind the meta-analysis.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up the environment and run the full analysis pipeline in minutes.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Pipeline Overview" icon="diagram-project" href="/pipeline/overview">
+    Explore how the `targets` pipeline orchestrates every step from raw data to final report.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Analysis Methods" icon="flask" href="/methods/pooled-prevalence">
+    Learn the statistical methods: random-effects models, subgroup analyses, and meta-regression.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What this pipeline does
 
-Everything you need to create world-class documentation.
+The analysis investigates how frequently acid suppressing agents are prescribed without appropriate clinical indication across global studies. Seven in ten prescriptions globally were found to be inappropriate, with substantial heterogeneity across settings, geographies, and guideline definitions.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Pooled Prevalence" icon="chart-pie" href="/methods/pooled-prevalence">
+    Random-effects meta-analysis using the Freeman-Tukey double arcsine transformation.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Subgroup Analysis" icon="layer-group" href="/methods/subgroup-analysis">
+    Stratified analyses by age, continent, clinical setting, study quality, and guideline use.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Meta-Regression" icon="chart-line" href="/methods/meta-regression">
+    Univariable and multivariable models exploring sources of between-study heterogeneity.
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Publication Bias" icon="magnifying-glass-chart" href="/methods/publication-bias">
+    Copas selection model and Doi plots for sensitive publication bias assessment.
   </Card>
-</Columns>
+</CardGroup>
 
-## Make your content agent ready
+## Getting started
 
-Make your docs work for humans and AI agents alike.
+<Steps>
+  <Step title="Install prerequisites">
+    Install R, Quarto, and optionally RStudio. Then install `tinytex` for PDF rendering:
+    ```bash
+    quarto tools install tinytex
+    ```
+  </Step>
+  <Step title="Restore R environment">
+    Install `renv` and restore all required packages from the lockfile:
+    ```r
+    install.packages("renv")
+    renv::restore()
+    ```
+  </Step>
+  <Step title="Add your data">
+    Export the study-level data as `data.csv` and place it at `data/raw/data.csv`.
+  </Step>
+  <Step title="Run the pipeline">
+    Execute the full `targets` pipeline to reproduce all analyses and generate the report:
+    ```r
+    targets::tar_make()
+    ```
+  </Step>
+</Steps>
 
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  After running `renv::restore()`, restart your R session before proceeding to ensure all packages are loaded correctly.
+</Note>
